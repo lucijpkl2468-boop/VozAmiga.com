@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VozAmiga</title>
+
+<style>
+/* ---------------------- TELA INICIAL ---------------------- */
+#telaInicio {
+  font-family: "Poppins", sans-serif;
+  background-color: #fff9c4;
+  text-align: center;
+  padding: 0;
+  display: none;
+}
+
+#telaInicio header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #ffeb3b;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#telaInicio .logo {
+  height: 60px;
+  border-radius: 12px;
+}
+
+#telaInicio h1 {
+  font-size: 1.8em;
+  color: #333;
+}
+
+#telaInicio main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 75vh;
+}
+
+#telaInicio button {
+  background-color: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 20px;
+}
+
+#telaInicio button:hover {
+  background-color: #0d47a1;
+}
+
+/* ---------------------- PRANCHETA ---------------------- */
+#telaPrancheta {
+  display: none;
+  background-color: #4169E1;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.botao {
+  width: 140px;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #8A2BE2;
+  border: none;
+  border-radius: 15px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.botao:hover {
+  transform: scale(1.05);
+}
+
+.botao img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.legenda {
+  font-size: 16px;
+  color: white;
+  text-align: center;
+}
+
+.voltar {
+  padding: 10px 20px;
+  background-color: #ffd60a;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+/* ---------------------- PERSONALIZAR ---------------------- */
+#telaPersonalizar {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff8b0;
+  color: #023e8a;
+  text-align: center;
+  padding: 20px;
+  display: none;
+  min-height: 100vh;
+}
+
+#telaPersonalizar input[type="text"],
+#telaPersonalizar input[type="color"] {
+  margin: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+#telaPersonalizar button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #ffd60a;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#telaPersonalizar button:hover {
+  background-color: #ffea00;
+}
+
+.legenda-config {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<!-- ---------------------- TELA INICIAL ---------------------- -->
+<div id="telaInicio">
+  <header>
+    <img src="https://i.imgur.com/PYIAanC.png" class="logo">
+    <h1>VozAmiga</h1>
+  </header>
+
+  <main>
+    <h2>Bem-vindo ao VozAmiga 💛</h2>
+    <p>Uma prancheta de comunicação acolhedora e fácil de usar.</p>
+
+    <button onclick="abrir('telaPrancheta')">Entrar na Prancheta</button>
+    <button onclick="abrir('telaPersonalizar')">Personalizar prancheta</button>
+  </main>
+</div>
+
+
+
+<!-- ---------------------- PRANCHETA ---------------------- -->
+<div id="telaPrancheta">
+
+  <button class="voltar" onclick="abrir('telaInicio')">⬅ Voltar ao Início</button>
+
+  <!-- 18 BOTÕES -->
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/5063095/pexels-photo-5063095.jpeg">
+    <div class="legenda">Oi</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/255527/pexels-photo-255527.jpeg">
+    <div class="legenda">Eu quero</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg">
+    <div class="legenda">Água</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://cdn-icons-png.flaticon.com/512/742/742751.png">
+    <div class="legenda">Estou feliz</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/4830653/pexels-photo-4830653.jpeg">
+    <div class="legenda">Eu não quero</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/256657/pexels-photo-256657.jpeg">
+    <div class="legenda">Estou Triste</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/3812721/pexels-photo-3812721.jpeg">
+    <div class="legenda">Estou Irritado</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/8346921/pexels-photo-8346921.jpeg">
+    <div class="legenda">Não Entendi</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/1153370/pexels-photo-1153370.jpeg">
+    <div class="legenda">Comer</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/1925536/pexels-photo-1925536.jpeg">
+    <div class="legenda">Estudar</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/4194865/pexels-photo-4194865.jpeg">
+    <div class="legenda">Tomar banho</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/1472856/pexels-photo-1472856.jpeg">
+    <div class="legenda">Ler</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/7156357/pexels-photo-7156357.jpeg">
+    <div class="legenda">Brincar</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/7505185/pexels-photo-7505185.jpeg">
+    <div class="legenda">Dormir</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/7298905/pexels-photo-7298905.jpeg">
+    <div class="legenda">Dor de barriga</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/3721597/pexels-photo-3721597.jpeg">
+    <div class="legenda">Assistir TV</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/371924/pexels-photo-371924.jpeg">
+    <div class="legenda">Jogar</div>
+  </button>
+
+  <button class="botao" onclick="falar(this)">
+    <img src="https://images.pexels.com/photos/1390403/pexels-photo-1390403.jpeg">
+    <div class="legenda">Correr</div>
+  </button>
+
+</div>
+
+
+
+<!-- ---------------------- PERSONALIZAR ---------------------- -->
+<div id="telaPersonalizar">
+
+  <button onclick="abrir('telaInicio')">🔙 Voltar ao início</button>
+
+  <h1>🎨 Personalizar Prancheta</h1>
+
+  <label>Cor de Fundo da Prancheta:</label>
+  <input type="color" id="corFundo">
+
+  <h3>Editar Legendas:</h3>
+  <div class="legenda-config" id="areaLegendas"></div>
+
+  <button onclick="salvarConfig()">💾 Salvar Configurações</button>
+
+</div>
+
+
+
+<script>
+/* ---------------------- TROCAR TELAS ---------------------- */
+function abrir(id) {
+  document.querySelectorAll("div[id^='tela']").forEach(el => el.style.display = "none");
+  document.getElementById(id).style.display = "block";
+}
+
+/* ---------------------- FALA ---------------------- */
+function falar(btn){ 
+  const texto = btn.querySelector(".legenda").innerText;
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = "pt-BR";
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+/* ---------------------- PERSONALIZAÇÃO ---------------------- */
+const NUM_BOTOES = 18;
+
+function carregarLegendasParaEdicao(){
+  let area = document.getElementById("areaLegendas");
+  area.innerHTML = "";
+
+  const legendasAtuais = [...document.querySelectorAll("#telaPrancheta .legenda")].map(l => l.innerText);
+
+  for(let i=0;i<NUM_BOTOES;i++){
+    area.innerHTML += `
+      <input type="text" id="leg${i}" value="${legendasAtuais[i]}">
+    `;
+  }
+}
+
+function salvarConfig(){
+  // cor
+  const cor = document.getElementById("corFundo").value;
+  localStorage.setItem("corFundo", cor);
+
+  // legendas
+  let novas = [];
+  for(let i=0;i<NUM_BOTOES;i++){
+    novas.push(document.getElementById("leg"+i).value);
+  }
+  localStorage.setItem("legendas", JSON.stringify(novas));
+
+  aplicarConfiguracoes();
+  abrir('telaPrancheta');
+}
+
+function aplicarConfiguracoes(){
+  const cor = localStorage.getItem("corFundo");
+  if(cor) document.getElementById("telaPrancheta").style.backgroundColor = cor;
+
+  const leg = JSON.parse(localStorage.getItem("legendas") || "[]");
+  if(leg.length > 0){
+    const campos = document.querySelectorAll("#telaPrancheta .legenda");
+    campos.forEach((l,i)=>{
+      if(leg[i]) l.innerText = leg[i];
+    });
+  }
+}
+
+/* ---------------------- AO CARREGAR ---------------------- */
+window.onload = function(){
+  abrir("telaInicio");
+  aplicarConfiguracoes();
+  carregarLegendasParaEdicao();
+};
+</script>
+
+</body>
+</html>
